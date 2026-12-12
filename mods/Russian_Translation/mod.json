@@ -1,0 +1,14 @@
+{
+  "name": "Russian Translation",
+  "name_ru": "Русский перевод",
+  "name_en": "Russian Translation",
+  "version": "1.0",
+  "author": "Semiror_78",
+  "category": "Localization",
+  "category_ru": "Локализация",
+  "category_en": "Translation",
+  "encoding": "cp1251",
+  "description": "Полный перевод интерфейса, меню, подсказок, описаний способностей и субтитров на русский язык с чётким кириллическим HD-шрифтом.",
+  "description_ru": "Полный перевод всех 606 строк игры (меню, способности пришельцев, подсказки, названия уровней и сюжетные субтитры) на русский язык с чётким кириллическим TrueType-шрифтом без модификации оригинального архива.",
+  "description_en": "Complete Russian translation of all 606 UI, menu, upgrade, level title, and cutscene subtitle strings paired with a crisp Cyrillic TrueType HD font via Virtual ARCV."
+}

@@ -1,0 +1,55 @@
+# Original game assets (copyrighted — user supplies their own copy)
+game_data/
+EBOOT.BIN
+EBOOT.BIN.dec
+*.iso
+*.cso
+*.pmf
+*.fsb
+disasm.txt
+
+# Build outputs & debug symbols
+build/
+*.exe
+*.dll
+*.obj
+*.pdb
+*.ilk
+*.map
+*.exp
+*.lib
+
+# User config, runtime data, saves & debug logs
+config.json
+savedata/
+backups/
+screenshots/
+textures_dump/
+analysis/
+ben10_boot.log
+crash.log
+run_out.txt
+run_err.txt
+screen_*.png
+*.zip
+
+# Legacy scratch dev notes
+START_HERE.txt
+AUDIO_FIXES.md
+FIX_SUMMARY.md
+
+# Python bytecode & IDE
+__pycache__/
+*.pyc
+*.pyo
+.vscode/
+.idea/
+
+# Keep only selected mods in the repository
+mods/*
+!mods/KBM_UI/
+!mods/Russian_Translation/
+!mods/XBOX_UI/
+!mods/HD_Font2/
+!mods/README.txt
+!mods/README_EN.txt

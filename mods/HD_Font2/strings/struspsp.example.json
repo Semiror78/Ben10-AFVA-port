@@ -1,0 +1,7 @@
+{
+  "target": "global/scripts/struspsp.txt",
+  "encoding": "cp1251",
+  "strings": {
+    "0x0b9c0c01": "Нажмите START"
+  }
+}

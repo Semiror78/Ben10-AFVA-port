@@ -1,0 +1,13 @@
+{
+  "name": "XBOX UI",
+  "name_ru": "Иконки кнопок Xbox",
+  "name_en": "Xbox Button Prompts UI",
+  "version": "1.0",
+  "author": "Semiror_78",
+  "category": "Input UI",
+  "category_ru": "Интерфейс управления",
+  "category_en": "Input UI",
+  "description": "Заменяет стандартные иконки кнопок PSP (Крест, Круг, Квадрат, Треугольник) на кнопки геймпада Xbox (A, B, X, Y, LB, RB).",
+  "description_ru": "Заменяет внутриигровые значки кнопок PSP (Крест, Круг, Квадрат, Треугольник, L/R) на чёткие иконки геймпада Xbox (A, B, X, Y, LB, RB) для удобной игры на XInput-контроллерах.",
+  "description_en": "Replaces standard PSP button icons (Cross, Circle, Square, Triangle, L/R) with crisp Xbox controller prompts (A, B, X, Y, LB, RB) for XInput gamepads."
+}

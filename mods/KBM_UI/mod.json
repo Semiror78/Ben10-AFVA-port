@@ -1,0 +1,13 @@
+{
+  "name": "KBM UI (Dynamic Keyboard & Mouse Prompts)",
+  "name_ru": "UI клавиатуры и мыши",
+  "name_en": "Keyboard & Mouse UI",
+  "version": "1.0",
+  "author": "Semiror_78",
+  "category": "Input UI",
+  "category_ru": "Интерфейс управления",
+  "category_en": "Input UI",
+  "description": "Динамически перерисовывает игровые подсказки кнопок под ваши клавиши клавиатуры и мыши при каждом запуске через лаунчер. Ставьте выше XBOX UI и HD UI.",
+  "description_ru": "Динамически генерирует иконки подсказок в игре (ЛКМ, ПКМ, Колёсико, Space, E, Q, Tab и др.) точно под текущее управление из настроек лаунчера при нажатии «Играть» или создании ярлыка. Рекомендуется ставить в списке выше XBOX UI и HD UI.",
+  "description_en": "Dynamically regenerates in-game button prompt textures (LMB, RMB, Wheel, Space, E, Q, Tab, etc.) to match your current keyboard and mouse bindings whenever you launch the game or create a shortcut. Place above XBOX UI and HD UI."
+}
