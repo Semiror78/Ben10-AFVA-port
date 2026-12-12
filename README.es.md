@@ -102,3 +102,11 @@ python launcher\main.py
   - `psp_discord_rpc.h` — cliente ligero de Discord Rich Presence por named pipes.
 - **`launcher/`** — Lanzador PyQt6 (`main.py`, `helpers.py`, `kbm_ui_gen.py`, `extras_data.py`).
 - **`tools/`** — Recompilador estático (`recompiler.py`), analizador ELF (`inspect_elf.py`), extractor `.cso` (`extract_cso.py`) y extractor de texturas (`extract_textures.cpp`).
+
+---
+
+## Apoyar el proyecto
+
+Si te gusta este port y quieres apoyar su desarrollo, puedes hacer una donación en Boosty:
+
+- **Boosty:** https://boosty.to/semiror_78/donate *(acepta USD, EUR y RUB — tarjetas internacionales Visa/Mastercard y PayPal)*
