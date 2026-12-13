@@ -110,3 +110,7 @@ python launcher\main.py
 Si te gusta este port y quieres apoyar su desarrollo, puedes hacer una donación en Boosty:
 
 - **Boosty:** https://boosty.to/semiror_78/donate *(acepta USD, EUR y RUB — tarjetas internacionales Visa/Mastercard y PayPal)*
+
+---
+Archivos adicionales para los lanzamientos 👀
+https://drive.google.com/drive/folders/1gc6y0QfhCgc8jtfCao745j0xH5T27wCE
