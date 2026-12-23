@@ -9,6 +9,7 @@
 #include "psp_memory.h"
 #include "psp_hle.h"
 #include "psp_discord_rpc.h"
+#include "prepare.h"
 #include "../../recomp/recomp_funcs.h"
 
 #include <algorithm>
@@ -838,6 +839,9 @@ int WINAPI WinMain(HINSTANCE hInst, HINSTANCE, LPSTR, int) {
     AddVectoredExceptionHandler(1, VectoredCrashHandler);
     SetUnhandledExceptionFilter(TopLevelCrashHandler);
     std::string configPath = "config.json";
+    bool configGiven = false;
+    bool prepareOnly = false;
+    std::filesystem::path prepareGame, prepareEboot;
     int headlessMs = 0;
 
     int argc = 0;
@@ -846,6 +850,17 @@ int WINAPI WinMain(HINSTANCE hInst, HINSTANCE, LPSTR, int) {
             const std::string tok = wideToUtf8(argv[i]);
             if (tok == "--config" && i + 1 < argc) {
                 configPath = wideToUtf8(argv[++i]);
+                configGiven = true;
+            } else if (tok == "--prepare") {
+                prepareOnly = true;
+            } else if (tok.rfind("--game=", 0) == 0) {
+                prepareGame = std::filesystem::u8path(tok.substr(7));
+            } else if (tok == "--game" && i + 1 < argc) {
+                prepareGame = argv[++i];
+            } else if (tok.rfind("--eboot=", 0) == 0) {
+                prepareEboot = std::filesystem::u8path(tok.substr(8));
+            } else if (tok == "--eboot" && i + 1 < argc) {
+                prepareEboot = argv[++i];
             } else if (tok == "--headless-test") {
                 headlessMs = 2500;
             } else if (tok == "--headless-ms" && i + 1 < argc) {
@@ -868,8 +883,24 @@ int WINAPI WinMain(HINSTANCE hInst, HINSTANCE, LPSTR, int) {
         LocalFree(argv);
     }
 
+    // RecompLauncher's folder for everything the game writes. Set only when it starts the game.
+    wchar_t dataBuf[4096];
+    const DWORD dataLen = GetEnvironmentVariableW(L"RECOMPLAUNCHER_DATA", dataBuf, 4096);
+    const std::filesystem::path launcherData = (dataLen > 0 && dataLen < 4096) ? dataBuf : L"";
+    wchar_t selfPath[4096]{};
+    GetModuleFileNameW(nullptr, selfPath, 4096);
+    const std::filesystem::path installDir = std::filesystem::path(selfPath).parent_path().parent_path();
+
+    if (prepareOnly) {
+        return prepare::run(launcherData.empty() ? installDir : launcherData, prepareGame, prepareEboot);
+    }
+
     std::error_code cfg_ec;
-    if (!std::filesystem::exists(std::filesystem::u8path(configPath), cfg_ec)) {
+    const bool useLauncherData = !launcherData.empty() && !configGiven;
+    if (useLauncherData) {
+        std::filesystem::create_directories(launcherData, cfg_ec);
+        SetCurrentDirectoryW(launcherData.c_str());
+    } else if (!std::filesystem::exists(std::filesystem::u8path(configPath), cfg_ec)) {
         wchar_t exePath[MAX_PATH];
         if (GetModuleFileNameW(nullptr, exePath, MAX_PATH)) {
             const std::filesystem::path rootDir = std::filesystem::path(exePath).parent_path().parent_path();
@@ -879,7 +910,17 @@ int WINAPI WinMain(HINSTANCE hInst, HINSTANCE, LPSTR, int) {
         }
     }
 
-    const PortConfig cfg = loadConfig(configPath);
+    PortConfig loadedCfg = loadConfig(configPath);
+    if (useLauncherData) {
+        loadedCfg.game_data_dir = "game_data";
+        loadedCfg.elf_path = "EBOOT.BIN.dec";
+        loadedCfg.mods_dir = (installDir / "mods").u8string();
+        if (!std::filesystem::exists(loadedCfg.elf_path, cfg_ec) ||
+            !std::filesystem::exists("game_data/PSP_GAME/USRDIR/psp_ben10.bin", cfg_ec)) {
+            return 3; // not set up yet: recomplauncher.json has the message for this code
+        }
+    }
+    const PortConfig cfg = loadedCfg;
 
     struct MonitorList {
         std::vector<RECT> primary;
