@@ -99,6 +99,10 @@ from helpers import (
 )
 from kbm_ui_gen import generate_kbm_ui_textures
 
+# RecompLauncher's folder for everything the game writes. Set only when it starts this launcher.
+DATA_ROOT = Path(os.environ.get("RECOMPLAUNCHER_DATA") or PORT_ROOT)
+
+
 def resolve_port_path(raw: str | Path) -> Path:
     s = str(raw).strip()
     if not s:
@@ -114,22 +118,30 @@ def find_launcher_asset(name: str) -> Path:
     return LAUNCHER_DIR / name
 
 
+def default_game_data_dir() -> Path:
+    in_data = DATA_ROOT / "game_data"
+    return in_data if in_data.exists() else PORT_ROOT / "game_data"
+
+
 def default_elf_path() -> Path:
+    in_data = DATA_ROOT / "EBOOT.BIN.dec"
+    if in_data.exists():
+        return in_data
     in_root = PORT_ROOT / "EBOOT.BIN.dec"
     if in_root.exists() or IS_FROZEN:
         return in_root
     return PORT_ROOT.parent / "EBOOT.BIN.dec"
 
 
-CONFIG_PATH = PORT_ROOT / "config.json"
+CONFIG_PATH = DATA_ROOT / "config.json"
 LAUNCHER_ICON = find_launcher_asset("icon.png")
 DEFAULT_ICON = PORT_ROOT / "game_data" / "PSP_GAME" / "ICON0.PNG"
 DEFAULT_EXE = PORT_ROOT / "build" / "ben10_pc.exe"
 MODS_DIR = PORT_ROOT / "mods"
-SAVEDATA_DIR = PORT_ROOT / "savedata"
-BACKUPS_DIR = PORT_ROOT / "backups"
-SCREENSHOTS_DIR = PORT_ROOT / "screenshots"
-BOOT_LOG_PATH = PORT_ROOT / "ben10_boot.log"
+SAVEDATA_DIR = DATA_ROOT / "savedata"
+BACKUPS_DIR = DATA_ROOT / "backups"
+SCREENSHOTS_DIR = DATA_ROOT / "screenshots"
+BOOT_LOG_PATH = DATA_ROOT / "ben10_boot.log"
 
 RESOLUTIONS_16_9 = [
     ("480x272 (PSP Native)", 480, 272),
@@ -341,7 +353,7 @@ def load_config() -> dict:
             "title": "Ben 10 Alien Force: Vilgax Attacks",
             "disc_id": "ULUS10488",
             "cso_path": str(PORT_ROOT.parent / "Ben 10 Alien Force Vilgax Attacks.cso"),
-            "game_data_dir": str(PORT_ROOT / "game_data"),
+            "game_data_dir": str(default_game_data_dir()),
             "elf_path": str(default_elf_path()),
             "executable_path": str(DEFAULT_EXE),
             "textures_dir": str(PORT_ROOT / "textures"),
@@ -2176,7 +2188,7 @@ class LauncherWindow(QMainWindow):
         mods_cfg = self.cfg.get("mods", {})
         pat = self.cfg.get("patches", {})
 
-        self.edit_data.setText(g.get("game_data_dir", str(PORT_ROOT / "game_data")))
+        self.edit_data.setText(g.get("game_data_dir", str(default_game_data_dir())))
         self.edit_elf.setText(g.get("elf_path", str(default_elf_path())))
         self.edit_exe.setText(g.get("executable_path", str(DEFAULT_EXE)))
         self.edit_bg.setText(g.get("launcher_bg", str(self._bg_path) if self._bg_path else ""))
@@ -2705,7 +2717,7 @@ class LauncherWindow(QMainWindow):
                     ico_path = write_png_as_ico(bytes(buf.data()), scaled.width(), scaled.height(), LAUNCHER_DIR / "icon.ico")
 
         try:
-            lnk_path = create_desktop_shortcut(exe_path, CONFIG_PATH, PORT_ROOT, icon_path=ico_path)
+            lnk_path = create_desktop_shortcut(exe_path, CONFIG_PATH, DATA_ROOT, icon_path=ico_path)
         except Exception as exc:
             QMessageBox.warning(self, tr(self.lang, "dlg_shortcut_err_title"), str(exc))
             return
@@ -2913,7 +2925,7 @@ class LauncherWindow(QMainWindow):
             creationflags = subprocess.DETACHED_PROCESS
         subprocess.Popen(
             [str(exe_path), "--config", str(CONFIG_PATH)],
-            cwd=str(PORT_ROOT),
+            cwd=str(DATA_ROOT),
             creationflags=creationflags,
         )
         self.close()
