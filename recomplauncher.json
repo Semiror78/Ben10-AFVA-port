@@ -14,8 +14,8 @@
     },
     {
       "id": "eboot",
-      "label": "Your decrypted EBOOT.BIN (often named EBOOT.BIN.dec)",
-      "help": "This is the game's main program. Take PSP_GAME/SYSDIR/EBOOT.BIN out of your own disc image and decrypt it once with another program, such as pspdecrypt or PPSSPP, as the game's README describes. Then pick the decrypted file here. Any file name works.",
+      "label": "Your decrypted EBOOT.BIN (from PPSSPP: ULUS10488_EBOOT.BIN)",
+      "help": "The game's main program, decrypted. In PPSSPP, open Settings > Tools > Developer tools > Dump files, turn on Dump decrypted EBOOT.BIN on game boot, and start your disc image once. Then pick ULUS10488_EBOOT.BIN from PPSSPP's PSP/SYSTEM/DUMP folder. A file made with pspdecrypt works too.",
       "role": "other",
       "formats": [{ "type": "file" }]
     }
