@@ -1,0 +1,85 @@
+{
+  "game": {
+    "title": "Ben 10 Alien Force: Vilgax Attacks",
+    "disc_id": "ULUS10488",
+    "game_data_dir": "game_data",
+    "elf_path": "EBOOT.BIN.dec",
+    "executable_path": "build/ben10_pc.exe",
+    "launcher_bg": "launcher/bg.jpg"
+  },
+  "graphics": {
+    "resolution": "1280x720",
+    "width": 1280,
+    "height": 720,
+    "display_mode": "windowed",
+    "aspect_ratio": "16:9",
+    "render_resolution": "window",
+    "fps_limit": 60,
+    "monitor_index": 0,
+    "fps_counter": "off",
+    "msaa": 4,
+    "texture_filter": "aniso8",
+    "vsync": false,
+    "sharpness": 15,
+    "fxaa": true,
+    "bloom": true,
+    "bloom_intensity": "medium",
+    "color_vibrance": true,
+    "vignette": false,
+    "debanding": true,
+    "psp_grid": false,
+    "chromatic_aberration": false,
+    "cel_outline": false
+  },
+  "audio": {
+    "audio_device": "default",
+    "mute_on_focus_loss": false
+  },
+  "controls": {
+    "input_mode": "auto",
+    "mouse_camera": true,
+    "mouse_sensitivity": 1.0,
+    "gamepad_sensitivity": 1.0,
+    "invert_camera_x": false,
+    "invert_camera_y": false,
+    "gamepad_rumble": true,
+    "mouse_lmb_action": "square",
+    "mouse_rmb_action": "triangle",
+    "mouse_mmb_action": "dpad_up",
+    "mouse_wheel_up_action": "dpad_right",
+    "mouse_wheel_down_action": "dpad_left",
+    "key_up": "W",
+    "key_down": "S",
+    "key_left": "A",
+    "key_right": "D",
+    "key_cross": "Space",
+    "key_circle": "K",
+    "key_square": "L",
+    "key_triangle": "I",
+    "key_ltrigger": "Q",
+    "key_rtrigger": "E",
+    "key_start": "Escape",
+    "key_select": "Tab",
+    "key_dpad_up": "Up",
+    "key_dpad_down": "Down",
+    "key_dpad_left": "Left",
+    "key_dpad_right": "Right"
+  },
+  "mods": {
+    "mods_dir": "mods",
+    "enabled": [],
+    "dump_textures": false
+  },
+  "patches": {
+    "patch_60fps": true,
+    "patch_widescreen": true,
+    "debug_console": false,
+    "skip_intro_videos": false,
+    "discord_rpc": true,
+    "discord_client_id": "1579690697425162392"
+  },
+  "launcher": {
+    "language": "ru"
+  },
+  "profiles": {}
+}
