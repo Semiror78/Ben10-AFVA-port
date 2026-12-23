@@ -16,7 +16,6 @@
 #include <windows.h>
 
 #include <algorithm>
-#include <cmath>
 #include <cstdint>
 #include <cstdio>
 #include <cstring>
@@ -248,37 +247,25 @@ inline std::string checkEboot(const std::vector<uint8_t>& elf, const std::vector
     if (shnum != 0 && (shsize < 40 || shoff + shsize * shnum > elf.size())) return damaged;
     for (uint64_t i = 0; i < phnum; ++i) {
         const uint8_t* ph = &elf[static_cast<size_t>(phoff + i * phsize)];
-        if (rd32(ph) == 1 && static_cast<uint64_t>(rd32(ph + 4)) + rd32(ph + 16) > elf.size()) return damaged;
+        if (rd32(ph) == 1 && rd32(ph + 16) != 0 && static_cast<uint64_t>(rd32(ph + 4)) + rd32(ph + 16) > elf.size()) return damaged;
     }
     for (uint64_t i = 0; i < shnum; ++i) {
         const uint8_t* sh = &elf[static_cast<size_t>(shoff + i * shsize)];
-        if (rd32(sh + 4) == 0x700000a0u && static_cast<uint64_t>(rd32(sh + 16)) + rd32(sh + 20) > elf.size()) return damaged;
+        if (rd32(sh + 4) == 0x700000a0u && rd32(sh + 20) != 0 && static_cast<uint64_t>(rd32(sh + 16)) + rd32(sh + 20) > elf.size()) return damaged;
     }
 
     // An encrypted EBOOT.BIN says how big the program inside is and where it starts. Another
-    // game's program has neither in common with the one on this disc.
-    if (disc_eboot.size() >= 0x34 && std::memcmp(disc_eboot.data(), "~PSP", 4) == 0 &&
-        rd32(&disc_eboot[0x28]) != elf.size() && rd32(&disc_eboot[0x30]) != rd32(&elf[24])) {
-        return "This decrypted EBOOT.BIN isn't from the disc image you picked. Decrypt the one inside that disc image.";
+    // game's program has neither in common with the one on this disc. pspdecrypt writes the size at
+    // 0xB0, PPSSPP the larger of the two at 0x28 and 0x2C, so its file has padding at the end.
+    if (disc_eboot.size() >= 0xB4 && std::memcmp(disc_eboot.data(), "~PSP", 4) == 0) {
+        const uint32_t elf_size = rd32(&disc_eboot[0x28]), psp_size = rd32(&disc_eboot[0x2C]);
+        const bool same_size = elf.size() == elf_size || elf.size() == rd32(&disc_eboot[0xB0]) ||
+                               elf.size() == std::max(elf_size, psp_size);
+        if (!same_size && rd32(&disc_eboot[0x30]) != rd32(&elf[24])) {
+            return "This decrypted EBOOT.BIN isn't from the disc image you picked. Decrypt the one inside that disc image.";
+        }
     }
 
-    // The camera values the game also checks at start (verifyAndInitGuestWidescreen in psp_hle.cpp).
-    struct { uint32_t addr; float value; } const known[] = {
-        {0x08c02f24u, 16.0f / 9.0f}, {0x08c02f48u, 16.0f / 9.0f}, {0x08c02c00u, 16.0f / 9.0f}, {0x08c0200cu, 4.0f / 3.0f}};
-    for (const auto& k : known) {
-        const uint64_t vaddr = k.addr - 0x08804000u; // PspMemory::USER_LOAD_BASE
-        float v = 0.0f;
-        for (uint64_t i = 0; i < phnum; ++i) {
-            const uint8_t* ph = &elf[static_cast<size_t>(phoff + i * phsize)];
-            const uint64_t seg = rd32(ph + 8), filesz = rd32(ph + 16);
-            if (rd32(ph) == 1 && vaddr >= seg && vaddr + 4 <= seg + filesz) {
-                std::memcpy(&v, &elf[static_cast<size_t>(rd32(ph + 4) + (vaddr - seg))], 4);
-            }
-        }
-        if (!(std::fabs(v - k.value) < 1e-3f)) {
-            return "This is the program of another game or version. This port needs the EBOOT.BIN of the USA release (ULUS-10488).";
-        }
-    }
     return {};
 }
 
