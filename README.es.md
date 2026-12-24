@@ -65,6 +65,10 @@ Compilación incremental:
 - `BUILD.bat --fast` — recompila `runtime\src\main.cpp` + `psp_hle.cpp` y reenlaza
 - `BUILD.bat --single recomp_part_XXX.cpp` — recompila un solo archivo de `recomp/` y reenlaza
 
+Empaquetado del lanzador y release:
+- `BUILD_LAUNCHER.bat` — genera `Ben10Launcher.exe` con PyInstaller (`pip install pyinstaller PyQt6`)
+- `PACKAGE.bat` — empaqueta el zip de lanzamiento (`Ben10-AFVA-port-<versión>-Windows-x64.zip`)
+
 ### 4. Ejecutar
 ```cmd
 run_launcher.bat

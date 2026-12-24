@@ -56,6 +56,8 @@ mods/XBOX_UI/textures/ef34549104ef8798_32x32.png
 README.md
 README.es.md
 README.ru.md
+LICENSE
+THIRD_PARTY_LICENSES.txt
 tools/extract_cso.py
 """.split()
 

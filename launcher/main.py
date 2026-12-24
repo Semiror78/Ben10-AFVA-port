@@ -111,6 +111,20 @@ def resolve_port_path(raw: str | Path) -> Path:
     return p if p.is_absolute() else (PORT_ROOT / p)
 
 
+def resolve_data_path(raw: str | Path) -> Path:
+    s = str(raw).strip()
+    if not s:
+        return DATA_ROOT
+    p = Path(s)
+    if p.is_absolute():
+        return p
+    in_data = DATA_ROOT / p
+    if in_data.exists() or DATA_ROOT == PORT_ROOT:
+        return in_data
+    in_port = PORT_ROOT / p
+    return in_port if in_port.exists() else in_data
+
+
 def find_launcher_asset(name: str) -> Path:
     for cand in (LAUNCHER_DIR / name, PORT_ROOT / name, BUNDLE_DIR / name):
         if cand.exists() and cand.is_file():
@@ -135,7 +149,7 @@ def default_elf_path() -> Path:
 
 CONFIG_PATH = DATA_ROOT / "config.json"
 LAUNCHER_ICON = find_launcher_asset("icon.png")
-DEFAULT_ICON = PORT_ROOT / "game_data" / "PSP_GAME" / "ICON0.PNG"
+DEFAULT_ICON = default_game_data_dir() / "PSP_GAME" / "ICON0.PNG"
 DEFAULT_EXE = PORT_ROOT / "build" / "ben10_pc.exe"
 MODS_DIR = PORT_ROOT / "mods"
 SAVEDATA_DIR = DATA_ROOT / "savedata"
@@ -2689,6 +2703,7 @@ class LauncherWindow(QMainWindow):
     def _create_desktop_shortcut(self) -> None:
         cfg = self._collect_config()
         self._sync_dynamic_mods(cfg)
+        CONFIG_PATH.parent.mkdir(parents=True, exist_ok=True)
         CONFIG_PATH.write_text(json.dumps(cfg, indent=2, ensure_ascii=False), encoding="utf-8")
 
         exe_path = resolve_port_path(cfg["game"]["executable_path"])
@@ -2872,8 +2887,8 @@ class LauncherWindow(QMainWindow):
         return self.cfg
 
     def _refresh_status(self) -> None:
-        data_ok = (resolve_port_path(self.edit_data.text()) / "PSP_GAME" / "USRDIR" / "psp_ben10.bin").exists()
-        elf_ok = resolve_port_path(self.edit_elf.text()).exists()
+        data_ok = (resolve_data_path(self.edit_data.text()) / "PSP_GAME" / "USRDIR" / "psp_ben10.bin").exists()
+        elf_ok = resolve_data_path(self.edit_elf.text()).exists()
         exe_ok = resolve_port_path(self.edit_exe.text()).exists()
         active_mods = sum(1 for m in self._mod_entries if m.get("enabled"))
         total_mods = len(self._mod_entries)
@@ -2909,6 +2924,7 @@ class LauncherWindow(QMainWindow):
     def _on_launch(self) -> None:
         cfg = self._collect_config()
         self._sync_dynamic_mods(cfg)
+        CONFIG_PATH.parent.mkdir(parents=True, exist_ok=True)
         CONFIG_PATH.write_text(json.dumps(cfg, indent=2, ensure_ascii=False), encoding="utf-8")
 
         exe_path = resolve_port_path(cfg["game"]["executable_path"])

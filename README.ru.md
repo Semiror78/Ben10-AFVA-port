@@ -65,6 +65,10 @@ BUILD.bat
 - `BUILD.bat --fast` — пересборка `runtime\src\main.cpp` + `psp_hle.cpp` и перелинковка
 - `BUILD.bat --single recomp_part_XXX.cpp` — пересборка одного файла из `recomp/` и перелинковка
 
+Сборка лаунчера и релизного архива:
+- `BUILD_LAUNCHER.bat` — собирает `Ben10Launcher.exe` через PyInstaller (`pip install pyinstaller PyQt6`)
+- `PACKAGE.bat` — упаковывает релизный zip (`Ben10-AFVA-port-<версия>-Windows-x64.zip`)
+
 ### 4. Запуск
 ```cmd
 run_launcher.bat

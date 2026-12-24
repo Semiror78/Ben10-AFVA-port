@@ -67,6 +67,10 @@ Incremental rebuild shortcuts:
 - `BUILD.bat --fast` — recompile `runtime\src\main.cpp` + `psp_hle.cpp` and relink
 - `BUILD.bat --single recomp_part_XXX.cpp` — recompile a single translated unit and relink
 
+Optional launcher & release packaging:
+- `BUILD_LAUNCHER.bat` — packages `Ben10Launcher.exe` via PyInstaller (`pip install pyinstaller PyQt6`)
+- `PACKAGE.bat` — packs the Windows release zip (`Ben10-AFVA-port-<version>-Windows-x64.zip`)
+
 ### 4. Launch
 ```cmd
 run_launcher.bat

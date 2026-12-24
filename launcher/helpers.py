@@ -17,7 +17,7 @@ import zlib
 from datetime import datetime
 from pathlib import Path
 
-PORT_VERSION = "v1.2"
+PORT_VERSION = "v1.3"
 UPDATE_URL = "https://semiror78.ru"
 
 DISPLAY_MODE_KEYS = [

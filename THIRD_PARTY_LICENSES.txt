@@ -1,0 +1,71 @@
+Third-Party Software Licenses
+=============================
+
+This project and its Windows binary distribution include or statically link
+the following third-party components:
+
+
+1. FFmpeg
+---------
+Bundled binaries:
+  build/ffmpeg.exe
+  build/avcodec-61.dll
+  build/avdevice-61.dll
+  build/avfilter-10.dll
+  build/avformat-61.dll
+  build/avutil-59.dll
+  build/postproc-58.dll
+  build/swresample-5.dll
+  build/swscale-8.dll
+
+Version / Build:
+  ffmpeg version N-118892-ge5d62e20c8-20250321 (Windows x64 shared build)
+  Configured with: --enable-gpl --enable-version3
+
+License:
+  GNU General Public License v3.0 (GPLv3).
+  See the LICENSE file in this directory for the full license text.
+  Source code and upstream information:
+    https://ffmpeg.org/
+    https://github.com/BtbN/FFmpeg-Builds
+
+
+2. PyQt6 (bundled in Ben10Launcher.exe)
+----------------------------------------
+Version: 6.11.0
+License: GNU General Public License v3.0 (GPLv3).
+See the LICENSE file in this directory for the full license text.
+Upstream: https://www.riverbankcomputing.com/software/pyqt/
+
+
+3. Qt 6 (bundled via PyQt6-Qt6 inside Ben10Launcher.exe)
+--------------------------------------------------------
+License: GNU Lesser General Public License v3.0 (LGPLv3) / GNU GPL v3.0.
+Upstream: https://www.qt.io/
+
+
+4. puff (runtime/src/puff/puff.c, runtime/src/puff/puff.h)
+----------------------------------------------------------
+Version 2.3, 21 Jan 2013
+License: zlib License
+
+  Copyright (C) 2002-2013 Mark Adler, all rights reserved
+  version 2.3, 21 Jan 2013
+
+  This software is provided 'as-is', without any express or implied
+  warranty.  In no event will the author be held liable for any damages
+  arising from the use of this software.
+
+  Permission is granted to anyone to use this software for any purpose,
+  including commercial applications, and to alter it and redistribute it
+  freely, subject to the following restrictions:
+
+  1. The origin of this software must not be misrepresented; you must not
+     claim that you wrote the original software. If you use this software
+     in a product, an acknowledgment in the product documentation would be
+     appreciated but is not required.
+  2. Altered source versions must be plainly marked as such, and must not be
+     misrepresented as being the original software.
+  3. This notice may not be removed or altered from any source distribution.
+
+  Mark Adler    madler@alumni.caltech.edu
