@@ -1,5 +1,7 @@
 # Ben 10: Alien Force — Vilgax Attacks (PC Port)
 
+<a href="https://recomplauncher.com/game/ben10-afva-port"><picture><source media="(prefers-color-scheme: dark)" srcset="https://recomplauncher.com/assets/press/launcher/badge-light.svg"><img alt="Get it on RecompLauncher" src="https://recomplauncher.com/assets/press/launcher/badge-dark.svg" height="48"></picture></a>
+
 > **English** | [Русский](README.ru.md) | [Español](README.es.md)
 
 Native Windows x64 static recompilation and PC port of **Ben 10: Alien Force — Vilgax Attacks** (PSP US `ULUS10488`), featuring Direct3D 11 rendering, unlocked frame rates, ultrawide support, modern controls, and a PyQt6 mod launcher.

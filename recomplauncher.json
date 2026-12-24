@@ -1,0 +1,443 @@
+{
+  "$schema": "https://recomplauncher.com/schema/recomplauncher.json",
+  "format": 1,
+  "name": "Ben 10: Alien Force - Vilgax Attacks",
+  "repo": "Semiror78/Ben10-AFVA-port",
+  "handles_discord_presence": true,
+  "inputs": [
+    {
+      "id": "game",
+      "label": "Your PSP disc image (.iso or .cso) of the USA release, ULUS-10488",
+      "help": "It's unpacked into the game's folder once, which needs about 1.6 GB.",
+      "formats": [{ "type": "file", "extensions": ["iso", "cso"] }],
+      "dumps": [{ "name": "USA", "size": 1568047104, "crc32": "db8d0a28" }]
+    },
+    {
+      "id": "eboot",
+      "label": "Your decrypted EBOOT.BIN (from PPSSPP: ULUS10488_EBOOT.BIN)",
+      "help": "The game's main program, decrypted. In PPSSPP, open Settings > Tools > Developer tools > Dump files, turn on Dump decrypted EBOOT.BIN on game boot, and start your disc image once. Then pick ULUS10488_EBOOT.BIN from PPSSPP's PSP/SYSTEM/DUMP folder. A file made with pspdecrypt works too.",
+      "role": "other",
+      "formats": [{ "type": "file" }]
+    }
+  ],
+  "prepare": {
+    "program": ["build/ben10_pc.exe"],
+    "args": ["--prepare", "--game={input:game}", "--eboot={input:eboot}"],
+    "label": "Unpacking your disc image",
+    "done": ["{data}/game_data/setup.done", "{data}/EBOOT.BIN.dec"],
+    "keeps_copy": true
+  },
+  "start": { "program": ["build/ben10_pc.exe"] },
+  "exit_codes": {
+    "3": "The game's files aren't set up yet. Set the game up again on its page."
+  },
+  "system": {
+    "windows": { "version": "10", "graphics": { "d3d11": "10_0" } },
+    "minimum": { "os": "Windows 10 or 11 (x64)" }
+  },
+  "saves": ["{data}/savedata"],
+  "folders": {
+    "game": [{ "path": "{data}/game_data" }],
+    "logs": [{ "path": "{data}" }],
+    "mods": [{ "path": "{install}/mods" }],
+    "screenshots": [{ "path": "{data}/screenshots" }]
+  },
+  "actions": [
+    { "id": "mods", "label": "Open Mods Folder", "open": "mods" },
+    { "id": "screenshots", "label": "Open Screenshots", "open": "screenshots" }
+  ],
+  "config": [
+    {
+      "id": "main",
+      "format": "json",
+      "file": [{ "path": "{data}/config.json" }],
+      "new": {
+        "game/title": "\"Ben 10 Alien Force: Vilgax Attacks\"",
+        "graphics/resolution": "\"1280x720\"",
+        "graphics/width": "1280",
+        "graphics/height": "720",
+        "graphics/display_mode": "\"windowed\"",
+        "graphics/render_resolution": "\"window\"",
+        "graphics/fps_limit": "60",
+        "graphics/fps_counter": "\"off\"",
+        "graphics/msaa": "4",
+        "graphics/texture_filter": "\"aniso8\"",
+        "graphics/vsync": "false",
+        "graphics/sharpness": "15",
+        "graphics/fxaa": "true",
+        "graphics/bloom": "true",
+        "graphics/bloom_intensity": "\"medium\"",
+        "graphics/color_vibrance": "true",
+        "graphics/debanding": "true",
+        "patches/debug_console": "false"
+      }
+    }
+  ],
+  "settings": [
+    { "id": "resolution", "label": "Resolution", "group": "Graphics",
+      "help": "The window's size and the picture's shape. For full screen, pick your monitor's own resolution.",
+      "choices": [
+        { "label": "960 x 544", "set": { "graphics/width": "960", "graphics/height": "544", "graphics/resolution": "\"960x544\"" } },
+        { "label": "1280 x 720", "set": { "graphics/width": "1280", "graphics/height": "720", "graphics/resolution": "\"1280x720\"" } },
+        { "label": "1280 x 800 (16:10)", "set": { "graphics/width": "1280", "graphics/height": "800", "graphics/resolution": "\"1280x800\"" } },
+        { "label": "1920 x 1080", "set": { "graphics/width": "1920", "graphics/height": "1080", "graphics/resolution": "\"1920x1080\"" } },
+        { "label": "1920 x 1200 (16:10)", "set": { "graphics/width": "1920", "graphics/height": "1200", "graphics/resolution": "\"1920x1200\"" } },
+        { "label": "2560 x 1440", "set": { "graphics/width": "2560", "graphics/height": "1440", "graphics/resolution": "\"2560x1440\"" } },
+        { "label": "2560 x 1600 (16:10)", "set": { "graphics/width": "2560", "graphics/height": "1600", "graphics/resolution": "\"2560x1600\"" } },
+        { "label": "3840 x 2160 (4K)", "set": { "graphics/width": "3840", "graphics/height": "2160", "graphics/resolution": "\"3840x2160\"" } },
+        { "label": "2560 x 1080 (21:9)", "set": { "graphics/width": "2560", "graphics/height": "1080", "graphics/resolution": "\"2560x1080\"" } },
+        { "label": "3440 x 1440 (21:9)", "set": { "graphics/width": "3440", "graphics/height": "1440", "graphics/resolution": "\"3440x1440\"" } }
+      ],
+      "defaults": { "graphics/width": "1280", "graphics/height": "720", "graphics/resolution": "\"1280x720\"" } },
+    { "id": "mode", "label": "Window Mode", "group": "Graphics",
+      "help": "How the game fills your screen.",
+      "choices": [
+        { "label": "Windowed", "set": { "graphics/display_mode": "\"windowed\"" } },
+        { "label": "Borderless", "set": { "graphics/display_mode": "\"borderless\"" } },
+        { "label": "Full screen", "set": { "graphics/display_mode": "\"fullscreen\"" } }
+      ],
+      "defaults": { "graphics/display_mode": "\"windowed\"" } },
+    { "id": "render", "label": "Render Resolution", "group": "Graphics",
+      "help": "Draw at your resolution, or at the PSP's own 480 x 272.",
+      "choices": [
+        { "label": "Full resolution", "set": { "graphics/render_resolution": "\"window\"" } },
+        { "label": "PSP (480 x 272)", "set": { "graphics/render_resolution": "\"psp\"" } }
+      ],
+      "defaults": { "graphics/render_resolution": "\"window\"" } },
+    { "id": "fps", "label": "Frame Rate", "group": "Graphics",
+      "help": "30 is the original.",
+      "choices": [
+        { "label": "30 FPS", "set": { "graphics/fps_limit": "30" } },
+        { "label": "60 FPS", "set": { "graphics/fps_limit": "60" } },
+        { "label": "120 FPS", "set": { "graphics/fps_limit": "120" } },
+        { "label": "Unlimited", "set": { "graphics/fps_limit": "0" } }
+      ],
+      "defaults": { "graphics/fps_limit": "60" } },
+    { "id": "vsync", "label": "V-Sync", "group": "Graphics",
+      "help": "Stops tearing, with a little more input delay.",
+      "choices": [
+        { "label": "On", "set": { "graphics/vsync": "true" } },
+        { "label": "Off", "set": { "graphics/vsync": "false" } }
+      ],
+      "defaults": { "graphics/vsync": "false" } },
+    { "id": "msaa", "label": "Anti-Aliasing (MSAA)", "group": "Graphics",
+      "help": "Smooths jagged edges. 4x is recommended.",
+      "choices": [
+        { "label": "Off", "set": { "graphics/msaa": "0" } },
+        { "label": "2x", "set": { "graphics/msaa": "2" } },
+        { "label": "4x", "set": { "graphics/msaa": "4" } },
+        { "label": "8x", "set": { "graphics/msaa": "8" } }
+      ],
+      "defaults": { "graphics/msaa": "0" } },
+    { "id": "filter", "label": "Texture Filtering", "group": "Graphics",
+      "help": "Anisotropic keeps textures sharp at an angle. Pixelated looks like the PSP.",
+      "choices": [
+        { "label": "Pixelated", "set": { "graphics/texture_filter": "\"nearest\"" } },
+        { "label": "Bilinear", "set": { "graphics/texture_filter": "\"linear\"" } },
+        { "label": "Anisotropic 4x", "set": { "graphics/texture_filter": "\"aniso4\"" } },
+        { "label": "Anisotropic 8x", "set": { "graphics/texture_filter": "\"aniso8\"" } },
+        { "label": "Anisotropic 16x", "set": { "graphics/texture_filter": "\"aniso16\"" } }
+      ],
+      "defaults": { "graphics/texture_filter": "\"linear\"" } },
+    { "id": "widescreen", "label": "Widescreen View", "group": "Graphics",
+      "help": "Shows more at the sides on wide screens instead of stretching the picture.",
+      "choices": [
+        { "label": "On", "set": { "patches/patch_widescreen": "true" } },
+        { "label": "Off", "set": { "patches/patch_widescreen": "false" } }
+      ],
+      "defaults": { "patches/patch_widescreen": "true" } },
+    { "id": "fpscounter", "label": "FPS Counter", "group": "Graphics",
+      "help": "Where the frame rate is shown.",
+      "choices": [
+        { "label": "Off", "set": { "graphics/fps_counter": "\"off\"" } },
+        { "label": "Window title", "set": { "graphics/fps_counter": "\"title\"" } },
+        { "label": "On screen", "set": { "graphics/fps_counter": "\"overlay\"" } }
+      ],
+      "defaults": { "graphics/fps_counter": "\"title\"" } },
+    { "id": "monitor", "label": "Monitor", "group": "Graphics", "advanced": true,
+      "help": "Which monitor the game opens on.",
+      "choices": [
+        { "label": "Main monitor", "set": { "graphics/monitor_index": "0" } },
+        { "label": "Second monitor", "set": { "graphics/monitor_index": "1" } },
+        { "label": "Third monitor", "set": { "graphics/monitor_index": "2" } }
+      ],
+      "defaults": { "graphics/monitor_index": "0" } },
+    { "id": "sharpness", "label": "Sharpness", "group": "Picture Effects",
+      "help": "0 leaves the picture as it is.",
+      "slider": { "key": "graphics/sharpness", "min": 0, "max": 100, "step": 5, "format": "%d" },
+      "defaults": { "graphics/sharpness": "0" } },
+    { "id": "fxaa", "label": "FXAA", "group": "Picture Effects",
+      "help": "A light smoothing of edges, on top of MSAA.",
+      "choices": [
+        { "label": "On", "set": { "graphics/fxaa": "true" } },
+        { "label": "Off", "set": { "graphics/fxaa": "false" } }
+      ],
+      "defaults": { "graphics/fxaa": "false" } },
+    { "id": "bloom", "label": "Bloom", "group": "Picture Effects",
+      "help": "A soft glow around bright effects.",
+      "choices": [
+        { "label": "Off", "set": { "graphics/bloom": "false" } },
+        { "label": "Low", "set": { "graphics/bloom": "true", "graphics/bloom_intensity": "\"low\"" } },
+        { "label": "Medium", "set": { "graphics/bloom": "true", "graphics/bloom_intensity": "\"medium\"" } },
+        { "label": "High", "set": { "graphics/bloom": "true", "graphics/bloom_intensity": "\"high\"" } }
+      ],
+      "defaults": { "graphics/bloom": "false", "graphics/bloom_intensity": "\"medium\"" } },
+    { "id": "vibrance", "label": "Color Vibrance", "group": "Picture Effects",
+      "help": "Stronger colors.",
+      "choices": [
+        { "label": "On", "set": { "graphics/color_vibrance": "true" } },
+        { "label": "Off", "set": { "graphics/color_vibrance": "false" } }
+      ],
+      "defaults": { "graphics/color_vibrance": "false" } },
+    { "id": "debanding", "label": "Debanding", "group": "Picture Effects",
+      "help": "Smooths out steps in skies and other gradients.",
+      "choices": [
+        { "label": "On", "set": { "graphics/debanding": "true" } },
+        { "label": "Off", "set": { "graphics/debanding": "false" } }
+      ],
+      "defaults": { "graphics/debanding": "false" } },
+    { "id": "vignette", "label": "Vignette", "group": "Picture Effects",
+      "help": "Darkens the corners a little.",
+      "choices": [
+        { "label": "On", "set": { "graphics/vignette": "true" } },
+        { "label": "Off", "set": { "graphics/vignette": "false" } }
+      ],
+      "defaults": { "graphics/vignette": "false" } },
+    { "id": "outline", "label": "Cel-Shading Outline", "group": "Picture Effects",
+      "help": "Draws dark outlines, like a cartoon.",
+      "choices": [
+        { "label": "On", "set": { "graphics/cel_outline": "true" } },
+        { "label": "Off", "set": { "graphics/cel_outline": "false" } }
+      ],
+      "defaults": { "graphics/cel_outline": "false" } },
+    { "id": "grid", "label": "PSP Screen Grid", "group": "Picture Effects",
+      "help": "Shows the fine lines of a PSP screen.",
+      "choices": [
+        { "label": "On", "set": { "graphics/psp_grid": "true" } },
+        { "label": "Off", "set": { "graphics/psp_grid": "false" } }
+      ],
+      "defaults": { "graphics/psp_grid": "false" } },
+    { "id": "chromatic", "label": "Chromatic Aberration", "group": "Picture Effects",
+      "help": "Adds color fringes near the edges of the picture.",
+      "choices": [
+        { "label": "On", "set": { "graphics/chromatic_aberration": "true" } },
+        { "label": "Off", "set": { "graphics/chromatic_aberration": "false" } }
+      ],
+      "defaults": { "graphics/chromatic_aberration": "false" } },
+    { "id": "mute", "label": "Mute in Background", "group": "Game",
+      "help": "No sound while another window is in front.",
+      "choices": [
+        { "label": "On", "set": { "audio/mute_on_focus_loss": "true" } },
+        { "label": "Off", "set": { "audio/mute_on_focus_loss": "false" } }
+      ],
+      "defaults": { "audio/mute_on_focus_loss": "false" } },
+    { "id": "intro", "label": "Skip Intro Videos", "group": "Game",
+      "help": "Skips the company logos at the start.",
+      "choices": [
+        { "label": "On", "set": { "patches/skip_intro_videos": "true" } },
+        { "label": "Off", "set": { "patches/skip_intro_videos": "false" } }
+      ],
+      "defaults": { "patches/skip_intro_videos": "false" } },
+    { "id": "discord", "label": "Discord Status", "group": "Game",
+      "help": "Shows on Discord that you're playing, from the game itself.",
+      "choices": [
+        { "label": "On", "set": { "patches/discord_rpc": "true" } },
+        { "label": "Off", "set": { "patches/discord_rpc": "false" } }
+      ],
+      "defaults": { "patches/discord_rpc": "true" } },
+    { "id": "mods", "label": "Included Mods", "group": "Game",
+      "help": "Mods that come with the game. Keyboard icons show the game's standard keys.",
+      "choices": [
+        { "label": "None", "set": { "mods/enabled": "[]" } },
+        { "label": "Xbox button icons", "set": { "mods/enabled": "[\"XBOX_UI\"]" } },
+        { "label": "Keyboard and mouse icons", "set": { "mods/enabled": "[\"KBM_UI\"]" } },
+        { "label": "HD font", "set": { "mods/enabled": "[\"HD_Font2\"]" } },
+        { "label": "HD font and Xbox icons", "set": { "mods/enabled": "[\"HD_Font2\",\"XBOX_UI\"]" } },
+        { "label": "HD font and keyboard icons", "set": { "mods/enabled": "[\"HD_Font2\",\"KBM_UI\"]" } },
+        { "label": "Russian translation", "set": { "mods/enabled": "[\"Russian_Translation\"]" } },
+        { "label": "Russian and Xbox icons", "set": { "mods/enabled": "[\"Russian_Translation\",\"XBOX_UI\"]" } },
+        { "label": "Russian and keyboard icons", "set": { "mods/enabled": "[\"Russian_Translation\",\"KBM_UI\"]" } }
+      ],
+      "defaults": { "mods/enabled": "[]" } },
+    { "id": "console", "label": "Debug Console and Log", "group": "Game", "advanced": true,
+      "help": "Opens a text window and writes ben10_boot.log. Turn it on to report a problem.",
+      "choices": [
+        { "label": "On", "set": { "patches/debug_console": "true" } },
+        { "label": "Off", "set": { "patches/debug_console": "false" } }
+      ],
+      "defaults": { "patches/debug_console": "true" } },
+    { "id": "dump", "label": "Save Game Textures", "group": "Game", "advanced": true,
+      "help": "For making texture mods: saves each texture the game shows in textures_dump.",
+      "choices": [
+        { "label": "On", "set": { "mods/dump_textures": "true" } },
+        { "label": "Off", "set": { "mods/dump_textures": "false" } }
+      ],
+      "defaults": { "mods/dump_textures": "false" } },
+    { "id": "mousecam", "label": "Mouse Camera", "group": "Controls",
+      "help": "Turn the camera with the mouse.",
+      "choices": [
+        { "label": "On", "set": { "controls/mouse_camera": "true" } },
+        { "label": "Off", "set": { "controls/mouse_camera": "false" } }
+      ],
+      "defaults": { "controls/mouse_camera": "true" } },
+    { "id": "mousesens", "label": "Mouse Sensitivity", "group": "Controls",
+      "slider": { "key": "controls/mouse_sensitivity", "min": 0.2, "max": 3, "step": 0.1, "format": "%.1f" },
+      "defaults": { "controls/mouse_sensitivity": "1.0" } },
+    { "id": "padsens", "label": "Right Stick Sensitivity", "group": "Controls",
+      "slider": { "key": "controls/gamepad_sensitivity", "min": 0.2, "max": 3, "step": 0.1, "format": "%.1f" },
+      "defaults": { "controls/gamepad_sensitivity": "1.0" } },
+    { "id": "invertx", "label": "Invert Camera Left and Right", "group": "Controls",
+      "help": "For the mouse and the right stick.",
+      "choices": [
+        { "label": "On", "set": { "controls/invert_camera_x": "true" } },
+        { "label": "Off", "set": { "controls/invert_camera_x": "false" } }
+      ],
+      "defaults": { "controls/invert_camera_x": "false" } },
+    { "id": "inverty", "label": "Invert Camera Up and Down", "group": "Controls",
+      "help": "For the mouse and the right stick.",
+      "choices": [
+        { "label": "On", "set": { "controls/invert_camera_y": "true" } },
+        { "label": "Off", "set": { "controls/invert_camera_y": "false" } }
+      ],
+      "defaults": { "controls/invert_camera_y": "false" } },
+    { "id": "rumble", "label": "Controller Vibration", "group": "Controls",
+      "help": "For Xbox-compatible controllers.",
+      "choices": [
+        { "label": "On", "set": { "controls/gamepad_rumble": "true" } },
+        { "label": "Off", "set": { "controls/gamepad_rumble": "false" } }
+      ],
+      "defaults": { "controls/gamepad_rumble": "true" } },
+    { "id": "lmb", "label": "Left Mouse Button", "group": "Controls", "advanced": true,
+      "help": "What it does while you play.",
+      "choices": [
+        { "label": "Square (light attack)", "set": { "controls/mouse_lmb_action": "\"square\"" } },
+        { "label": "Triangle (heavy attack)", "set": { "controls/mouse_lmb_action": "\"triangle\"" } },
+        { "label": "Cross (jump)", "set": { "controls/mouse_lmb_action": "\"cross\"" } },
+        { "label": "Circle (block)", "set": { "controls/mouse_lmb_action": "\"circle\"" } },
+        { "label": "L trigger", "set": { "controls/mouse_lmb_action": "\"ltrigger\"" } },
+        { "label": "R trigger (special ability)", "set": { "controls/mouse_lmb_action": "\"rtrigger\"" } },
+        { "label": "Start", "set": { "controls/mouse_lmb_action": "\"start\"" } },
+        { "label": "Select (focus)", "set": { "controls/mouse_lmb_action": "\"select\"" } },
+        { "label": "D-pad up", "set": { "controls/mouse_lmb_action": "\"dpad_up\"" } },
+        { "label": "D-pad down", "set": { "controls/mouse_lmb_action": "\"dpad_down\"" } },
+        { "label": "D-pad left", "set": { "controls/mouse_lmb_action": "\"dpad_left\"" } },
+        { "label": "D-pad right", "set": { "controls/mouse_lmb_action": "\"dpad_right\"" } },
+        { "label": "Nothing", "set": { "controls/mouse_lmb_action": "\"none\"" } }
+      ],
+      "defaults": { "controls/mouse_lmb_action": "\"square\"" } },
+    { "id": "rmb", "label": "Right Mouse Button", "group": "Controls", "advanced": true,
+      "help": "What it does while you play.",
+      "choices": [
+        { "label": "Square (light attack)", "set": { "controls/mouse_rmb_action": "\"square\"" } },
+        { "label": "Triangle (heavy attack)", "set": { "controls/mouse_rmb_action": "\"triangle\"" } },
+        { "label": "Cross (jump)", "set": { "controls/mouse_rmb_action": "\"cross\"" } },
+        { "label": "Circle (block)", "set": { "controls/mouse_rmb_action": "\"circle\"" } },
+        { "label": "L trigger", "set": { "controls/mouse_rmb_action": "\"ltrigger\"" } },
+        { "label": "R trigger (special ability)", "set": { "controls/mouse_rmb_action": "\"rtrigger\"" } },
+        { "label": "Start", "set": { "controls/mouse_rmb_action": "\"start\"" } },
+        { "label": "Select (focus)", "set": { "controls/mouse_rmb_action": "\"select\"" } },
+        { "label": "D-pad up", "set": { "controls/mouse_rmb_action": "\"dpad_up\"" } },
+        { "label": "D-pad down", "set": { "controls/mouse_rmb_action": "\"dpad_down\"" } },
+        { "label": "D-pad left", "set": { "controls/mouse_rmb_action": "\"dpad_left\"" } },
+        { "label": "D-pad right", "set": { "controls/mouse_rmb_action": "\"dpad_right\"" } },
+        { "label": "Nothing", "set": { "controls/mouse_rmb_action": "\"none\"" } }
+      ],
+      "defaults": { "controls/mouse_rmb_action": "\"triangle\"" } },
+    { "id": "mmb", "label": "Middle Mouse Button", "group": "Controls", "advanced": true,
+      "help": "What it does while you play.",
+      "choices": [
+        { "label": "Square (light attack)", "set": { "controls/mouse_mmb_action": "\"square\"" } },
+        { "label": "Triangle (heavy attack)", "set": { "controls/mouse_mmb_action": "\"triangle\"" } },
+        { "label": "Cross (jump)", "set": { "controls/mouse_mmb_action": "\"cross\"" } },
+        { "label": "Circle (block)", "set": { "controls/mouse_mmb_action": "\"circle\"" } },
+        { "label": "L trigger", "set": { "controls/mouse_mmb_action": "\"ltrigger\"" } },
+        { "label": "R trigger (special ability)", "set": { "controls/mouse_mmb_action": "\"rtrigger\"" } },
+        { "label": "Start", "set": { "controls/mouse_mmb_action": "\"start\"" } },
+        { "label": "Select (focus)", "set": { "controls/mouse_mmb_action": "\"select\"" } },
+        { "label": "D-pad up", "set": { "controls/mouse_mmb_action": "\"dpad_up\"" } },
+        { "label": "D-pad down", "set": { "controls/mouse_mmb_action": "\"dpad_down\"" } },
+        { "label": "D-pad left", "set": { "controls/mouse_mmb_action": "\"dpad_left\"" } },
+        { "label": "D-pad right", "set": { "controls/mouse_mmb_action": "\"dpad_right\"" } },
+        { "label": "Nothing", "set": { "controls/mouse_mmb_action": "\"none\"" } }
+      ],
+      "defaults": { "controls/mouse_mmb_action": "\"dpad_up\"" } },
+    { "id": "wheelup", "label": "Mouse Wheel Up", "group": "Controls", "advanced": true,
+      "help": "What it does while you play.",
+      "choices": [
+        { "label": "Square (light attack)", "set": { "controls/mouse_wheel_up_action": "\"square\"" } },
+        { "label": "Triangle (heavy attack)", "set": { "controls/mouse_wheel_up_action": "\"triangle\"" } },
+        { "label": "Cross (jump)", "set": { "controls/mouse_wheel_up_action": "\"cross\"" } },
+        { "label": "Circle (block)", "set": { "controls/mouse_wheel_up_action": "\"circle\"" } },
+        { "label": "L trigger", "set": { "controls/mouse_wheel_up_action": "\"ltrigger\"" } },
+        { "label": "R trigger (special ability)", "set": { "controls/mouse_wheel_up_action": "\"rtrigger\"" } },
+        { "label": "Start", "set": { "controls/mouse_wheel_up_action": "\"start\"" } },
+        { "label": "Select (focus)", "set": { "controls/mouse_wheel_up_action": "\"select\"" } },
+        { "label": "D-pad up", "set": { "controls/mouse_wheel_up_action": "\"dpad_up\"" } },
+        { "label": "D-pad down", "set": { "controls/mouse_wheel_up_action": "\"dpad_down\"" } },
+        { "label": "D-pad left", "set": { "controls/mouse_wheel_up_action": "\"dpad_left\"" } },
+        { "label": "D-pad right", "set": { "controls/mouse_wheel_up_action": "\"dpad_right\"" } },
+        { "label": "Nothing", "set": { "controls/mouse_wheel_up_action": "\"none\"" } }
+      ],
+      "defaults": { "controls/mouse_wheel_up_action": "\"dpad_right\"" } },
+    { "id": "wheeldown", "label": "Mouse Wheel Down", "group": "Controls", "advanced": true,
+      "help": "What it does while you play.",
+      "choices": [
+        { "label": "Square (light attack)", "set": { "controls/mouse_wheel_down_action": "\"square\"" } },
+        { "label": "Triangle (heavy attack)", "set": { "controls/mouse_wheel_down_action": "\"triangle\"" } },
+        { "label": "Cross (jump)", "set": { "controls/mouse_wheel_down_action": "\"cross\"" } },
+        { "label": "Circle (block)", "set": { "controls/mouse_wheel_down_action": "\"circle\"" } },
+        { "label": "L trigger", "set": { "controls/mouse_wheel_down_action": "\"ltrigger\"" } },
+        { "label": "R trigger (special ability)", "set": { "controls/mouse_wheel_down_action": "\"rtrigger\"" } },
+        { "label": "Start", "set": { "controls/mouse_wheel_down_action": "\"start\"" } },
+        { "label": "Select (focus)", "set": { "controls/mouse_wheel_down_action": "\"select\"" } },
+        { "label": "D-pad up", "set": { "controls/mouse_wheel_down_action": "\"dpad_up\"" } },
+        { "label": "D-pad down", "set": { "controls/mouse_wheel_down_action": "\"dpad_down\"" } },
+        { "label": "D-pad left", "set": { "controls/mouse_wheel_down_action": "\"dpad_left\"" } },
+        { "label": "D-pad right", "set": { "controls/mouse_wheel_down_action": "\"dpad_right\"" } },
+        { "label": "Nothing", "set": { "controls/mouse_wheel_down_action": "\"none\"" } }
+      ],
+      "defaults": { "controls/mouse_wheel_down_action": "\"dpad_left\"" } },
+    { "id": "keys", "label": "Keyboard", "group": "Controls",
+      "help": "Keyboard keys only. The mouse buttons have their own settings, under Advanced Options.",
+      "bindings": {
+        "max": 1,
+        "actions": [
+          { "label": "Move Forward", "key": "controls/key_up" },
+          { "label": "Move Backward", "key": "controls/key_down" },
+          { "label": "Move Left", "key": "controls/key_left" },
+          { "label": "Move Right", "key": "controls/key_right" },
+          { "label": "Cross (Jump)", "key": "controls/key_cross" },
+          { "label": "Circle (Block)", "key": "controls/key_circle" },
+          { "label": "Square (Light Attack)", "key": "controls/key_square" },
+          { "label": "Triangle (Heavy Attack)", "key": "controls/key_triangle" },
+          { "label": "L Trigger (Center Camera)", "key": "controls/key_ltrigger" },
+          { "label": "R Trigger (Special Ability)", "key": "controls/key_rtrigger" },
+          { "label": "Start (Pause)", "key": "controls/key_start" },
+          { "label": "Select (Focus)", "key": "controls/key_select" },
+          { "label": "D-Pad Up", "key": "controls/key_dpad_up" },
+          { "label": "D-Pad Down", "key": "controls/key_dpad_down" },
+          { "label": "D-Pad Left", "key": "controls/key_dpad_left" },
+          { "label": "D-Pad Right", "key": "controls/key_dpad_right" }
+        ]
+      },
+      "defaults": {
+        "controls/key_up": "W",
+        "controls/key_down": "S",
+        "controls/key_left": "A",
+        "controls/key_right": "D",
+        "controls/key_cross": "Space",
+        "controls/key_circle": "K",
+        "controls/key_square": "L",
+        "controls/key_triangle": "I",
+        "controls/key_ltrigger": "Q",
+        "controls/key_rtrigger": "E",
+        "controls/key_start": "Escape",
+        "controls/key_select": "Tab",
+        "controls/key_dpad_up": "Up",
+        "controls/key_dpad_down": "Down",
+        "controls/key_dpad_left": "Left",
+        "controls/key_dpad_right": "Right"
+      }
+    }
+  ]
+}
